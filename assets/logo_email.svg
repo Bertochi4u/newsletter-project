@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="512">
+      <stop offset="0" stop-color="#F3DE8E"/>
+      <stop offset="1" stop-color="#D9B544"/>
+    </linearGradient>
+  </defs>
+  <!-- Bright gold tile with dark line art: Gmail dark mode inverts mostly-dark images, leaves bright ones alone -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- vault door -->
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#0B0B0D" stroke-width="18"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#0B0B0D" stroke-width="5"/>
+  <g fill="#0B0B0D">
+    <circle cx="256" cy="49" r="7"/><circle cx="256" cy="463" r="7"/>
+    <circle cx="49" cy="256" r="7"/><circle cx="463" cy="256" r="7"/>
+    <circle cx="110" cy="110" r="7"/><circle cx="402" cy="110" r="7"/>
+    <circle cx="110" cy="402" r="7"/><circle cx="402" cy="402" r="7"/>
+  </g>
+  <!-- wheel -->
+  <circle cx="256" cy="256" r="128" fill="none" stroke="#0B0B0D" stroke-width="14"/>
+  <g stroke="#0B0B0D" stroke-width="14" stroke-linecap="round">
+    <line x1="256" y1="256" x2="256" y2="128"/>
+    <line x1="256" y1="256" x2="256" y2="384"/>
+    <line x1="256" y1="256" x2="145" y2="192"/>
+    <line x1="256" y1="256" x2="367" y2="320"/>
+    <line x1="256" y1="256" x2="145" y2="320"/>
+    <line x1="256" y1="256" x2="367" y2="192"/>
+  </g>
+  <!-- coin hub -->
+  <circle cx="256" cy="256" r="58" fill="#0B0B0D"/>
+  <text x="256" y="278" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" fill="#F0D77A">$</text>
+  <!-- coin stack -->
+  <g transform="translate(372 372)" stroke="#0B0B0D" stroke-width="6" stroke-linejoin="round">
+    <path d="M-46 8 V26 A46 14 0 0 0 46 26 V8 Z" fill="#B8912A"/>
+    <path d="M-46 -10 V8 A46 14 0 0 0 46 8 V-10 Z" fill="#D4AF37"/>
+    <ellipse cx="0" cy="-10" rx="46" ry="14" fill="#FFF2B8"/>
+  </g>
+</svg>

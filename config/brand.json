@@ -1,0 +1,28 @@
+{
+  "name": "Daha's Vault",
+  "tagline": "Researched. Distilled. Locked in.",
+  "logo_file": "assets/logo_email.png",
+  "logo_url": "",
+  "colors": {
+    "black": "#0B0B0D",
+    "charcoal": "#17171A",
+    "gold": "#D4AF37",
+    "gold_light": "#F0D77A",
+    "gold_dark": "#7A5C0B",
+    "ink": "#1A1A1A",
+    "muted": "#5C5648",
+    "bg": "#EFE9D8",
+    "card": "#FFFDF7",
+    "border": "#E3DAC0",
+    "chart": ["#C9A227", "#17171A", "#8C6A1C", "#B8B09A", "#E8D48A", "#5A4A1E"]
+  },
+  "fonts": {
+    "heading": "Georgia, 'Times New Roman', serif",
+    "body": "-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+  },
+  "width": 600,
+  "footer": {
+    "address": "Daha's Vault, Your Address, City, Country",
+    "unsubscribe_note": "You're receiving this because you asked for it. Reply to opt out."
+  }
+}

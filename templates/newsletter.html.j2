@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{ c.subject }}</title>
+<style>
+  body { margin:0; padding:0; background:{{ b.colors.bg }}; }
+  .wrap { width:100%; background:{{ b.colors.bg }}; }
+  .container { width:{{ b.width }}px; max-width:100%; margin:0 auto; }
+  .card { background:{{ b.colors.card }}; }
+  h1,h2,h3 { font-family:{{ b.fonts.heading|safe }}; color:{{ b.colors.ink }}; margin:0; }
+  p, li, td { font-family:{{ b.fonts.body|safe }}; color:{{ b.colors.ink }}; font-size:16px; line-height:1.6; }
+  p { margin:0 0 14px; }
+  a { color:{{ b.colors.gold_dark }}; }
+  img { border:0; display:block; height:auto; }
+  .eyebrow { font-family:{{ b.fonts.body|safe }}; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:{{ b.colors.gold_dark }}; font-weight:700; }
+  .muted { color:{{ b.colors.muted }}; font-size:13px; }
+  .stat-num { font-family:{{ b.fonts.heading|safe }}; font-size:30px; font-weight:700; color:{{ b.colors.gold_dark }}; line-height:1.1; }
+  @media (max-width:620px) {
+    .pad { padding-left:20px !important; padding-right:20px !important; }
+    .stat { display:block !important; width:100% !important; padding:0 0 16px 0 !important; }
+    h1 { font-size:26px !important; }
+    .fluid { width:100% !important; }
+  }
+</style>
+</head>
+<body bgcolor="{{ b.colors.bg }}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ c.preheader }}</div>
+<table role="presentation" class="wrap" width="100%" cellpadding="0" cellspacing="0" bgcolor="{{ b.colors.bg }}"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" class="container" width="{{ b.width }}" cellpadding="0" cellspacing="0">
+
+  <!-- Masthead -->
+  <tr><td class="pad" align="center" bgcolor="{{ b.colors.black }}" style="background-color:{{ b.colors.black }}; background:{{ b.colors.black }}; padding:26px 32px 22px; border-radius:12px 12px 0 0; border-bottom:3px solid {{ b.colors.gold }};">
+    <img src="{{ logo_src }}" alt="{{ b.name }} logo" width="96" height="96" style="margin:0 auto 10px; width:96px; height:96px; border-radius:20px;">
+    <div style="font-family:{{ b.fonts.heading|safe }}; font-size:28px; font-weight:700; color:{{ b.colors.gold }}; letter-spacing:1px;">{{ b.name }}</div>
+    <div style="font-family:{{ b.fonts.body|safe }}; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:{{ b.colors.gold_light }}; margin-top:4px;">{{ c.date }} &nbsp;&middot;&nbsp; {{ b.tagline }}</div>
+  </td></tr>
+
+  <!-- Hero -->
+  <tr><td class="card pad" bgcolor="{{ b.colors.card }}" style="background-color:{{ b.colors.card }}; padding:34px 32px 24px;">
+    <div class="eyebrow">{{ c.kicker }}</div>
+    <h1 style="font-size:32px; line-height:1.2; margin-top:8px;">{{ c.title }}</h1>
+    <p style="margin-top:14px; font-size:18px; color:{{ b.colors.muted }};">{{ c.intro }}</p>
+  </td></tr>
+
+  {% if c.key_stats %}
+  <tr><td class="card pad" bgcolor="{{ b.colors.card }}" style="background-color:{{ b.colors.card }}; padding:4px 32px 24px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      {% for s in c.key_stats %}
+      <td class="stat" width="{{ (100 / c.key_stats|length)|int }}%" valign="top" style="padding-right:12px; border-left:3px solid {{ b.colors.gold }}; padding-left:12px;">
+        <div class="stat-num">{{ s.value }}</div>
+        <div class="muted">{{ s.label }}</div>
+      </td>
+      {% endfor %}
+    </tr></table>
+  </td></tr>
+  {% endif %}
+
+  {% for sec in c.sections %}
+  <tr><td class="card pad" bgcolor="{{ b.colors.card }}" style="background-color:{{ b.colors.card }}; padding:22px 32px; border-top:1px solid {{ b.colors.border }};">
+    <h2 style="font-size:22px; line-height:1.3; margin-bottom:12px;">{{ sec.heading }}</h2>
+    {% for para in sec.paragraphs %}<p>{{ para|safe }}</p>{% endfor %}
+    {% if sec.bullets %}<ul style="padding-left:20px; margin:0 0 14px;">{% for x in sec.bullets %}<li>{{ x|safe }}</li>{% endfor %}</ul>{% endif %}
+    {% if sec.image %}
+    <img class="fluid" src="{{ sec.image.src }}" alt="{{ sec.image.alt }}" width="{{ b.width - 64 }}" style="width:{{ b.width - 64 }}px; max-width:100%; border-radius:8px; margin:8px 0 4px; border:1px solid {{ b.colors.border }};">
+    {% if sec.image.caption %}<div class="muted">{{ sec.image.caption }}</div>{% endif %}
+    {% endif %}
+    {% if sec.quote %}
+    <div style="border-left:4px solid {{ b.colors.gold }}; padding:6px 0 6px 16px; margin:14px 0 4px;">
+      <p style="font-style:italic; margin:0;">&ldquo;{{ sec.quote.text }}&rdquo;</p>
+      <div class="muted">&mdash; {{ sec.quote.author }}</div>
+    </div>
+    {% endif %}
+  </td></tr>
+  {% endfor %}
+
+  {% if c.takeaways %}
+  <tr><td class="pad" bgcolor="{{ b.colors.black }}" style="padding:26px 32px; background-color:{{ b.colors.black }}; background:{{ b.colors.black }};">
+    <h2 style="color:{{ b.colors.gold }}; font-size:20px; margin-bottom:10px;">Key takeaways</h2>
+    <ul style="padding-left:20px; margin:0;">{% for t in c.takeaways %}<li style="color:#F5F1E6;">{{ t }}</li>{% endfor %}</ul>
+  </td></tr>
+  {% endif %}
+
+  <tr><td class="card pad" bgcolor="{{ b.colors.card }}" style="background-color:{{ b.colors.card }}; padding:22px 32px; border-radius:0 0 12px 12px;">
+    <div class="eyebrow" style="color:{{ b.colors.muted }};">Sources</div>
+    <ol style="padding-left:18px; margin:8px 0 0;">
+      {% for s in c.sources %}<li class="muted"><a href="{{ s.url }}">{{ s.title }}</a></li>{% endfor %}
+    </ol>
+  </td></tr>
+
+  <tr><td class="pad" style="padding:20px 32px;" align="center">
+    <div class="muted">{{ b.footer.unsubscribe_note }}</div>
+    <div class="muted" style="margin-top:6px;">{{ b.footer.address }}</div>
+  </td></tr>
+
+</table>
+</td></tr></table>
+</body>
+</html>

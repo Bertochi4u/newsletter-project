@@ -1,0 +1,14 @@
+﻿# Secrets
+.env
+credentials.json
+token.json
+
+# Temporary / regenerable files
+.tmp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
